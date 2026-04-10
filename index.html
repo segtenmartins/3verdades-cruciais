@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3 Verdades Cruciais da Bíblia — Pr. João Alves</title>
+  <meta name="description" content="Uma reflexão lógica e racional sobre a existência de Deus, a vida eterna e o juízo final. Meditação do Pr. João Alves — Vila Velha, ES." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E8D5A3;
+      --gold-dark: #8A6B2A;
+      --deep: #0E0E0E;
+      --dark: #1A1A1A;
+      --mid: #2A2A2A;
+      --surface: #232323;
+      --text: #F0EDE6;
+      --muted: #A09880;
+      --subtle: #5A5548;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--deep);
+      color: var(--text);
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    /* ─── HERO ─────────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4rem 1.5rem 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 50% 0%, rgba(201,168,76,0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 30% at 80% 80%, rgba(201,168,76,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .cross-ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.2s;
+    }
+
+    .cross-ornament svg {
+      width: 44px;
+      height: 44px;
+      color: var(--gold);
+    }
+
+    .hero-tag {
+      font-family: 'Lato', sans-serif;
+      font-weight: 400;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.35s;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 400;
+      line-height: 1.25;
+      max-width: 680px;
+      color: var(--text);
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.5s;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .hero-sub {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 420px;
+      margin-top: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.65s;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 1s;
+    }
+
+    .scroll-hint span {
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--subtle);
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 1.8s ease-in-out infinite;
+    }
+
+    /* ─── DIVIDER ───────────────────────────────────────────── */
+    .ornament-divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0 2rem;
+      margin: 3rem auto;
+      max-width: 480px;
+    }
+
+    .ornament-divider::before,
+    .ornament-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold-dark), transparent);
+    }
+
+    .ornament-divider span {
+      color: var(--gold);
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    /* ─── INTRO ─────────────────────────────────────────────── */
+    .intro {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 0;
+      text-align: center;
+    }
+
+    .intro p {
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .intro p strong {
+      color: var(--text);
+      font-weight: 400;
+    }
+
+    /* ─── SECTION WRAPPER ───────────────────────────────────── */
+    .section {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem 3rem;
+    }
+
+    .section-label {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--subtle);
+    }
+
+    /* ─── TRUTH CARDS ───────────────────────────────────────── */
+    .truth-card {
+      border: 1px solid var(--subtle);
+      border-radius: 4px;
+      padding: 2rem 2rem 2rem 1.5rem;
+      margin-bottom: 1rem;
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+      background: var(--surface);
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s ease;
+    }
+
+    .truth-card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+    }
+
+    .truth-card.t1::before { background: var(--gold); }
+    .truth-card.t2::before { background: #7DA87A; }
+    .truth-card.t3::before { background: #A87D7A; }
+
+    .truth-card:hover {
+      border-color: var(--gold-dark);
+    }
+
+    .truth-num {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .truth-card.t1 .truth-num { background: rgba(201,168,76,0.12); color: var(--gold); border: 1px solid rgba(201,168,76,0.25); }
+    .truth-card.t2 .truth-num { background: rgba(125,168,122,0.12); color: #7DA87A; border: 1px solid rgba(125,168,122,0.25); }
+    .truth-card.t3 .truth-num { background: rgba(168,125,122,0.12); color: #A87D7A; border: 1px solid rgba(168,125,122,0.25); }
+
+    .truth-body h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: 0.6rem;
+    }
+
+    .truth-body p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    /* ─── LOGIC TABLE ───────────────────────────────────────── */
+    .logic-wrap {
+      background: var(--surface);
+      border: 1px solid var(--subtle);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .logic-intro {
+      padding: 1.5rem 2rem 1rem;
+      font-size: 14px;
+      color: var(--muted);
+      border-bottom: 1px solid var(--subtle);
+      line-height: 1.7;
+    }
+
+    .logic-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .logic-col {
+      padding: 1.5rem 2rem;
+    }
+
+    .logic-col:first-child {
+      border-right: 1px solid var(--subtle);
+    }
+
+    .logic-col-title {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--subtle);
+      margin-bottom: 1rem;
+    }
+
+    .logic-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(90,85,72,0.3);
+      font-size: 13px;
+    }
+
+    .logic-row:last-child { border-bottom: none; }
+    .logic-row .who { color: var(--muted); }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 3px 12px;
+      border-radius: 2px;
+    }
+
+    .badge.win { background: rgba(125,168,122,0.15); color: #7DA87A; border: 1px solid rgba(125,168,122,0.3); }
+    .badge.lose { background: rgba(168,125,122,0.15); color: #A87D7A; border: 1px solid rgba(168,125,122,0.3); }
+    .badge.neutral { background: rgba(90,85,72,0.3); color: var(--muted); border: 1px solid var(--subtle); }
+
+    .logic-note {
+      padding: 1rem 2rem 1.5rem;
+      font-size: 13px;
+      color: var(--subtle);
+      border-top: 1px solid var(--subtle);
+      font-style: italic;
+    }
+
+    /* ─── QUOTES ────────────────────────────────────────────── */
+    .quote-card {
+      border-left: 3px solid var(--gold-dark);
+      padding: 1.25rem 1.5rem;
+      background: rgba(201,168,76,0.05);
+      margin-bottom: 1rem;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .quote-card blockquote {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 16px;
+      color: var(--gold-light);
+      line-height: 1.75;
+    }
+
+    .quote-card .source {
+      margin-top: 0.75rem;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+    }
+
+    /* ─── CTA ────────────────────────────────────────────────── */
+    .cta-section {
+      text-align: center;
+      padding: 4rem 1.5rem 5rem;
+      position: relative;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 50% 100%, rgba(201,168,76,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+      font-weight: 400;
+      margin-bottom: 1rem;
+      color: var(--text);
+    }
+
+    .cta-section p {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 440px;
+      margin: 0 auto 2rem;
+      line-height: 1.8;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-family: 'Lato', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 14px 36px;
+      border-radius: 2px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .cta-btn:hover {
+      background: var(--gold);
+      color: var(--deep);
+    }
+
+    /* ─── FOOTER ─────────────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--subtle);
+      padding: 2rem 1.5rem;
+      text-align: center;
+    }
+
+    footer p {
+      font-size: 13px;
+      color: var(--subtle);
+    }
+
+    footer strong {
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    /* ─── ANIMATIONS ─────────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.3; transform: scaleY(0.8); }
+      50% { opacity: 1; transform: scaleY(1); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── RESPONSIVE ──────────────────────────────────────────── */
+    @media (max-width: 560px) {
+      .truth-card {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      .logic-grid {
+        grid-template-columns: 1fr;
+      }
+      .logic-col:first-child {
+        border-right: none;
+        border-bottom: 1px solid var(--subtle);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="cross-ornament">
+      <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="19" y="4" width="6" height="36" rx="1" fill="currentColor" opacity="0.9"/>
+        <rect x="6" y="15" width="32" height="6" rx="1" fill="currentColor" opacity="0.9"/>
+        <rect x="19" y="4" width="6" height="36" rx="1" fill="currentColor" opacity="0.15"/>
+      </svg>
+    </div>
+    <p class="hero-tag">Meditação — Pr. João Alves · Vila Velha, ES</p>
+    <h1>3 verdades <em>cruciais</em> da Bíblia<br>e que incomodam seus oponentes</h1>
+    <p class="hero-sub">Uma reflexão lógica e racional sobre a existência de Deus, a vida eterna e o juízo final.</p>
+    <div class="scroll-hint" aria-hidden="true">
+      <span>Continuar</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <div class="intro reveal">
+    <p>
+      Às vezes as pessoas não enxergam — não porque não possam, mas porque <strong>não querem enxergar</strong>.
+      A Bíblia deixa claras três verdades que incomodam profundamente quem se opõe à Palavra de Deus.
+      Não se trata apenas de fé: a própria <strong>lógica e a razão</strong> apontam para essas verdades.
+    </p>
+  </div>
+
+  <div class="ornament-divider reveal"><span>✦</span></div>
+
+  <!-- AS TRÊS VERDADES -->
+  <div class="section">
+    <div class="section-label reveal">As três verdades</div>
+
+    <div class="truth-card t1 reveal">
+      <div class="truth-num">I</div>
+      <div class="truth-body">
+        <h2>Deus existe</h2>
+        <p>
+          Do nada, não vem nada. Quando olhamos para a criação, percebemos que todo efeito pressupõe uma causa.
+          Um edifício pressupõe um engenheiro. Uma pintura pressupõe um pintor. Da mesma forma, a criação pressupõe um Criador.
+          Afirmar categoricamente que Deus não existe exigiria conhecimento absoluto de toda a realidade —
+          algo que nenhum ser humano possui.
+        </p>
+      </div>
+    </div>
+
+    <div class="truth-card t2 reveal">
+      <div class="truth-num">II</div>
+      <div class="truth-body">
+        <h2>Existe vida eterna</h2>
+        <p>
+          As coisas naturais que a Bíblia afirma — cidades, personagens, eventos históricos —
+          foram confirmadas pela ciência e pela arqueologia. As coisas sobrenaturais foram
+          confirmadas por profecias que se cumpriram. Se a Bíblia é verdadeira no que pode ser
+          provado, por que seria falsa no que ainda não pode? A consistência aponta para a credibilidade.
+        </p>
+      </div>
+    </div>
+
+    <div class="truth-card t3 reveal">
+      <div class="truth-num">III</div>
+      <div class="truth-body">
+        <h2>Haverá um juízo final</h2>
+        <p>
+          Nenhum argumento humano consegue refutar com certeza o que ainda não foi experimentado.
+          Afirmar que não haverá juízo final exigiria a certeza de quem já viveu além da morte —
+          o que ninguém tem. A Bíblia é clara: as boas obras não são suficientes. Somente Jesus Cristo
+          é o Salvador no juízo final.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ornament-divider reveal"><span>✦</span></div>
+
+  <!-- ARGUMENTO LÓGICO -->
+  <div class="section">
+    <div class="section-label reveal">O argumento lógico</div>
+
+    <div class="logic-wrap reveal">
+      <p class="logic-intro">
+        Se aplicarmos a razão, qual postura oferece o menor risco e o maior ganho possível?
+        O mesmo raciocínio se aplica às três verdades.
+      </p>
+      <div class="logic-grid">
+        <div class="logic-col">
+          <div class="logic-col-title">Se Deus existe</div>
+          <div class="logic-row">
+            <span class="who">Quem acredita</span>
+            <span class="badge win">Ganhou tudo</span>
+          </div>
+          <div class="logic-row">
+            <span class="who">Quem não acredita</span>
+            <span class="badge lose">Perdeu tudo</span>
+          </div>
+        </div>
+        <div class="logic-col">
+          <div class="logic-col-title">Se Deus não existe</div>
+          <div class="logic-row">
+            <span class="who">Quem acredita</span>
+            <span class="badge neutral">Nada perdeu</span>
+          </div>
+          <div class="logic-row">
+            <span class="who">Quem não acredita</span>
+            <span class="badge neutral">Nada ganhou</span>
+          </div>
+        </div>
+      </div>
+      <p class="logic-note">
+        Não existe lógica em apostar na não existência de Deus, na não existência da vida eterna
+        ou na não ocorrência do juízo final. A razão aponta para a fé.
+      </p>
+    </div>
+  </div>
+
+  <div class="ornament-divider reveal"><span>✦</span></div>
+
+  <!-- CITAÇÕES -->
+  <div class="section">
+    <div class="section-label reveal">Para refletir</div>
+
+    <div class="quote-card reveal">
+      <blockquote>
+        "Não estou dizendo para você aceitar Jesus. Estou dizendo: para e pensa.
+        Se de fato existe Deus, se de fato existe a vida eterna, se de fato haverá um juízo final —
+        eu ganhei tudo. E você que não acredita perdeu tudo, simplesmente porque não parou para pensar."
+      </blockquote>
+      <p class="source">Pr. João Alves</p>
+    </div>
+
+    <div class="quote-card reveal" style="border-left-color: #7DA87A; background: rgba(125,168,122,0.05);">
+      <blockquote style="color: #B8D4B6;">
+        "Seja inteligente, seja esperto. Procure saber a respeito dessa história da criação,
+        da queda e da regeneração — que é a história da Bíblia."
+      </blockquote>
+      <p class="source" style="color: #7DA87A;">Pr. João Alves</p>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-section reveal">
+    <h2>Pare. Pense. Busque saber.</h2>
+    <p>
+      Esta reflexão foi feita para toda a internet por um homem que acredita que
+      a sua eternidade vale a pena ser considerada com seriedade.
+    </p>
+    <a class="cta-btn" href="mailto:">Entre em contato</a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p><strong>Pr. João Alves</strong> · Vila Velha, Espírito Santo, Brasil</p>
+    <p style="margin-top: 6px; font-size: 12px;">
+      "Porque Deus amou o mundo de tal maneira que deu o seu Filho unigênito" — João 3:16
+    </p>
+  </footer>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          entry.target.style.transitionDelay = (i * 0.05) + 's';
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
